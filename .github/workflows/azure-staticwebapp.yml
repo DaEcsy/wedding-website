@@ -47,7 +47,7 @@ jobs:
           action: upload
           skip_app_build: true
           skip_api_build: true
-          app_location: '.'       # e.g. dist, build, out
+          app_location: 'page'       # e.g. dist, build, out
           output_location: ""    
 
   close_pull_request_job:
