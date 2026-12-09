@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ee">
+  <meta name="description" content="A celebration of love. Join us for our wedding day.">
+  <title>Our Wedding — A Celebration of Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f7f4ee;
+      --paper-deep: #eee9df;
+      --ink: #34372f;
+      --muted: #77796f;
+      --olive: #727b63;
+      --olive-dark: #4f5945;
+      --line: rgba(67, 72, 59, .18);
+      --white: #fffefa;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --wide: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 300; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .topbar { position: absolute; z-index: 5; top: 0; left: 0; width: 100%; padding: 27px 5.5%; display: flex; align-items: center; justify-content: space-between; color: #fff; }
+    .monogram { font: italic 27px var(--serif); letter-spacing: .04em; text-decoration: none; }
+    .nav { display: flex; gap: 30px; align-items: center; }
+    .nav a { font-size: 10px; text-transform: uppercase; letter-spacing: .2em; text-decoration: none; transition: opacity .2s; }
+    .nav a:hover { opacity: .65; }
+    .nav .nav-rsvp { border: 1px solid rgba(255,255,255,.7); padding: 11px 17px; }
+    .menu-toggle { display: none; border: 1px solid rgba(255,255,255,.65); background: transparent; color: white; padding: 8px 11px; font: inherit; letter-spacing: .12em; text-transform: uppercase; font-size: 10px; }
+    .hero { min-height: 760px; height: min(100svh, 960px); position: relative; display: grid; place-items: center; text-align: center; color: white; overflow: hidden; background: #77796b url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2200&q=88") center 48% / cover no-repeat; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,25,19,.43), rgba(20,25,19,.18) 42%, rgba(20,25,19,.43)); }
+    .hero-content { position: relative; z-index: 1; padding: 100px 22px 65px; animation: rise .9s ease both; }
+    .eyebrow { font-size: 10px; letter-spacing: .34em; text-transform: uppercase; }
+    .hero .eyebrow { margin-bottom: 27px; }
+    h1 { font: 400 clamp(58px, 9.5vw, 124px)/.98 var(--serif); letter-spacing: -.045em; margin: 0; }
+    h1 span { display: block; font-style: italic; font-size: .68em; margin: 12px 0; }
+    .hero-date { margin-top: 31px; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; }
+    .hero-rule { width: 42px; height: 1px; background: rgba(255,255,255,.75); margin: 25px auto; }
+    .hero-place { font: italic 19px var(--serif); }
+    .scroll-note { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 9px; letter-spacing: .25em; text-transform: uppercase; white-space: nowrap; }
+    .scroll-note::after { content: ""; display: block; height: 30px; width: 1px; background: rgba(255,255,255,.7); margin: 12px auto 0; }
+    .section { padding: 112px 24px; }
+    .inner { width: min(100%, var(--wide)); margin: 0 auto; }
+    .center { text-align: center; }
+    .kicker { color: var(--olive); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; margin-bottom: 18px; }
+    h2 { font: 400 clamp(38px, 5vw, 60px)/1.12 var(--serif); letter-spacing: -.025em; margin: 0; }
+    h2 em { color: var(--olive); font-weight: 400; }
+    .intro { max-width: 610px; margin: 24px auto 0; color: var(--muted); font-size: 14px; line-height: 2; }
+    .ornament { color: var(--olive); font: 25px var(--serif); margin: 28px 0; }
+    .countdown-section { padding: 48px 24px 58px; background: var(--olive-dark); color: #f8f6ef; }
+    .countdown-label { text-align: center; font-size: 9px; letter-spacing: .3em; text-transform: uppercase; opacity: .8; }
+    .countdown { display: flex; justify-content: center; gap: clamp(24px, 7vw, 86px); margin-top: 25px; }
+    .count-item { min-width: 58px; text-align: center; }
+    .count-number { display: block; font: 400 clamp(34px, 5vw, 48px) var(--serif); }
+    .count-unit { display: block; margin-top: 7px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(45px, 9vw, 125px); }
+    .story-photo { position: relative; padding: 0 25px 25px 0; }
+    .story-photo::after { content: ""; position: absolute; z-index: 0; right: 0; bottom: 0; width: 72%; height: 72%; border: 1px solid #aeb19f; }
+    .story-photo img { display: block; position: relative; z-index: 1; width: 100%; height: 570px; object-fit: cover; filter: saturate(.78); }
+    .story-copy { max-width: 460px; }
+    .story-copy .intro { margin-left: 0; }
+    .signature { margin-top: 29px; font: italic 28px var(--serif); color: var(--olive); }
+    .details { background: var(--paper-deep); }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 60px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .detail-card { text-align: center; padding: 43px 24px 47px; }
+    .detail-card + .detail-card { border-left: 1px solid var(--line); }
+    .detail-icon { color: var(--olive); font: 28px var(--serif); margin-bottom: 17px; }
+    .detail-card h3 { font: 400 26px var(--serif); margin: 0 0 15px; }
+    .detail-card p { color: var(--muted); font-size: 12px; line-height: 1.9; margin: 0; }
+    .detail-card a { display: inline-block; margin-top: 19px; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--olive); padding-bottom: 5px; }
+    .timeline { max-width: 720px; margin: 58px auto 0; }
+    .event { display: grid; grid-template-columns: 115px 1fr; gap: 25px; padding: 25px 0; border-bottom: 1px solid var(--line); }
+    .event-time { color: var(--olive); font: italic 20px var(--serif); }
+    .event h3 { font: 400 23px var(--serif); margin: 0 0 5px; }
+    .event p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .gallery { padding-bottom: 105px; }
+    .gallery-grid { display: grid; grid-template-columns: 1.15fr .85fr 1fr; gap: 14px; margin-top: 52px; align-items: center; }
+    .gallery-grid img { width: 100%; height: 340px; display: block; object-fit: cover; filter: saturate(.75); }
+    .gallery-grid img:nth-child(2) { height: 430px; }
+    .rsvp { background: #e8e8df; text-align: center; padding: 110px 24px 116px; }
+    .rsvp .intro { max-width: 520px; }
+    .button { display: inline-block; margin-top: 31px; padding: 16px 31px; background: var(--olive-dark); color: white; text-decoration: none; font-size: 9px; letter-spacing: .22em; text-transform: uppercase; border: 1px solid var(--olive-dark); transition: background .2s, color .2s; }
+    .button:hover { background: transparent; color: var(--olive-dark); }
+    .rsvp-note { margin-top: 17px; font-size: 10px; color: var(--muted); }
+    footer { background: #41483a; color: #f5f2e9; text-align: center; padding: 55px 20px 48px; }
+    footer .monogram { font-size: 34px; }
+    footer p { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; opacity: .75; margin: 17px 0 0; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 760px) {
+      .topbar { padding: 20px 22px; }
+      .menu-toggle { display: block; position: relative; z-index: 2; }
+      .nav { display: none; position: absolute; top: 0; left: 0; right: 0; padding: 85px 25px 25px; background: rgba(48,55,43,.97); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav.open { display: flex; }
+      .nav a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+      .nav .nav-rsvp { text-align: center; margin-top: 14px; border: 1px solid rgba(255,255,255,.6); padding: 13px; }
+      .hero { min-height: 690px; height: 92svh; background-position: 54% center; }
+      .section { padding: 82px 22px; }
+      .story-grid { grid-template-columns: 1fr; gap: 43px; }
+      .story-photo { max-width: 520px; margin: 0 auto; }
+      .story-photo img { height: 440px; }
+      .story-copy { max-width: 600px; }
+      .detail-grid { grid-template-columns: 1fr; margin-top: 42px; }
+      .detail-card { padding: 34px 20px; }
+      .detail-card + .detail-card { border-left: 0; border-top: 1px solid var(--line); }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .gallery-grid img, .gallery-grid img:nth-child(2) { height: 230px; }
+      .gallery-grid img:first-child { grid-column: span 2; height: 290px; }
+      .event { grid-template-columns: 82px 1fr; gap: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <!-- Replace the names, date, venue details and RSVP link before publishing. -->
+  <header class="topbar">
+    <a class="monogram" href="#home" aria-label="Back to top">A &amp; M</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav class="nav" id="siteNav" aria-label="Main navigation">
+      <a href="#story">Our story</a>
+      <a href="#details">The details</a>
+      <a href="#schedule">The day</a>
+      <a href="#gallery">Gallery</a>
+      <a class="nav-rsvp" href="#rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Together with our families</div>
+        <h1>Anna <span>&amp;</span> Michael</h1>
+        <div class="hero-rule"></div>
+        <div class="hero-date">Saturday · 12 September · 2027</div>
+        <p class="hero-place">Vienna, Austria</p>
+      </div>
+      <div class="scroll-note">Scroll to explore</div>
+    </section>
+
+    <section class="section center">
+      <div class="inner">
+        <div class="kicker">A little note from us</div>
+        <h2>We’re getting <em>married.</em></h2>
+        <div class="ornament">✳</div>
+        <p class="intro">With full hearts and so much joy, we invite you to join us as we begin this next chapter together. It wouldn’t be the same without the people we love beside us.</p>
+      </div>
+    </section>
+
+    <section class="countdown-section" aria-label="Countdown to the wedding">
+      <div class="countdown-label">The celebration begins in</div>
+      <div class="countdown" id="countdown">
+        <div class="count-item"><span class="count-number" id="days">—</span><span class="count-unit">Days</span></div>
+        <div class="count-item"><span class="count-number" id="hours">—</span><span class="count-unit">Hours</span></div>
+        <div class="count-item"><span class="count-number" id="minutes">—</span><span class="count-unit">Minutes</span></div>
+        <div class="count-item"><span class="count-number" id="seconds">—</span><span class="count-unit">Seconds</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="inner story-grid" id="story">
+        <div class="story-photo">
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85" alt="A couple holding hands outdoors">
+        </div>
+        <div class="story-copy">
+          <div class="kicker">How it all began</div>
+          <h2>Our <em>story.</em></h2>
+          <p class="intro">Somehow, all the little moments led us here. From the first conversation to the adventures, laughter and quiet everyday magic, life is sweeter together. Now we can’t wait to celebrate the beginning of forever with you.</p>
+          <div class="signature">With love, Anna &amp; Michael</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section details" id="details">
+      <div class="inner center">
+        <div class="kicker">All the lovely details</div>
+        <h2>Join us <em>in Vienna.</em></h2>
+        <p class="intro">A day filled with love, good food, happy tears and dancing. Here is everything you need to know.</p>
+        <div class="detail-grid">
+          <article class="detail-card">
+            <div class="detail-icon">✧</div>
+            <h3>The ceremony</h3>
+            <p>12 September 2027<br>15:00<br>St. Charles Church<br>Karlsplatz, Vienna</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Karlskirche+Vienna" target="_blank" rel="noopener">View location</a>
+          </article>
+          <article class="detail-card">
+            <div class="detail-icon">❧</div>
+            <h3>The reception</h3>
+            <p>Following the ceremony<br>18:00<br>Palais Coburg<br>Vienna, Austria</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Palais+Coburg+Vienna" target="_blank" rel="noopener">View location</a>
+          </article>
+          <article class="detail-card">
+            <div class="detail-icon">✿</div>
+            <h3>Dress code</h3>
+            <p>Garden formal<br>Think timeless elegance<br>and a touch of celebration.</p>
+            <a href="#rsvp">Ask us a question</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="inner center">
+        <div class="kicker">The wedding day</div>
+        <h2>A day to <em>remember.</em></h2>
+        <p class="intro">A little look at how our celebration will unfold.</p>
+        <div class="timeline">
+          <div class="event"><div class="event-time">14:30</div><div><h3>Welcome &amp; arrival</h3><p>Find your seat, say hello and settle in.</p></div></div>
+          <div class="event"><div class="event-time">15:00</div><div><h3>The ceremony</h3><p>The moment we’ve been waiting for.</p></div></div>
+          <div class="event"><div class="event-time">16:00</div><div><h3>Champagne &amp; photographs</h3><p>A toast, a few photographs and time together.</p></div></div>
+          <div class="event"><div class="event-time">18:00</div><div><h3>Dinner &amp; celebration</h3><p>Good food, heartfelt speeches and happy memories.</p></div></div>
+          <div class="event"><div class="event-time">21:00</div><div><h3>Let’s dance</h3><p>Join us on the dance floor and celebrate into the night.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery">
+      <div class="inner center">
+        <div class="kicker">A few favourite moments</div>
+        <h2>Love, in <em>frames.</em></h2>
+        <div class="gallery-grid">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85" alt="Romantic wedding table and flowers" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=900&q=85" alt="Wedding celebration details" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=1000&q=85" alt="Wedding bouquet and ceremony details" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="rsvp" id="rsvp">
+      <div class="kicker">The favour of your reply</div>
+      <h2>Will you join <em>us?</em></h2>
+      <p class="intro">Your presence would mean the world to us. Please let us know if you can celebrate with us by 1 August 2027.</p>
+      <!-- Replace the # below with your Microsoft Forms response URL. -->
+      <a class="button" href="#" id="rsvpButton" target="_blank" rel="noopener">Kindly reply</a>
+      <p class="rsvp-note">Please reply for each member of your invitation.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="monogram" href="#home">A &amp; M</a>
+    <p>12 September 2027 · Vienna, Austria</p>
+    <p>Made with love</p>
+  </footer>
+
+  <script>
+    // Wedding date: local time. Update this date to match your celebration.
+    const weddingDate = new Date("2027-09-12T15:00:00");
+    const units = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds")
+    };
+    function updateCountdown() {
+      const remaining = Math.max(0, weddingDate.getTime() - Date.now());
+      const values = {
+        days: Math.floor(remaining / 86400000),
+        hours: Math.floor((remaining % 86400000) / 3600000),
+        minutes: Math.floor((remaining % 3600000) / 60000),
+        seconds: Math.floor((remaining % 60000) / 1000)
+      };
+      Object.keys(units).forEach(key => units[key].textContent = String(values[key]).padStart(2, "0"));
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const menuToggle = document.getElementById("menuToggle");
+    const siteNav = document.getElementById("siteNav");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    siteNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      siteNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }));
+
+    // Paste your Microsoft Forms "Collect responses" link below.
+    const microsoftFormsUrl = "";
+    const rsvpButton = document.getElementById("rsvpButton");
+    if (microsoftFormsUrl.trim()) {
+      rsvpButton.href = microsoftFormsUrl;
+    } else {
+      rsvpButton.addEventListener("click", event => {
+        event.preventDefault();
+        alert("Add your Microsoft Forms response URL in the index.html file to activate RSVP.");
+      });
+    }
+  </script>
+</body>
+</html>
